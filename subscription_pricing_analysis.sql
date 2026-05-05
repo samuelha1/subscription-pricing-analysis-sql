@@ -1,13 +1,13 @@
-Subscription Pricing Analysis
+-- Subscription Pricing Analysis
 
-Average price
+-- Average price
 SELECT 
     company,
     AVG(monthly_price) AS avg_price
 FROM subscription_pricing
 GROUP BY company;
 
-Price per user
+-- Price per user
 SELECT 
     company,
     plan_name,
@@ -16,7 +16,7 @@ SELECT
     monthly_price / users AS price_per_user
 FROM subscription_pricing;
 
-Price difference %
+-- Price difference %
 SELECT 
     plan_name,
     MAX(CASE WHEN company = 'Spotify' THEN monthly_price END) AS spotify_price,
